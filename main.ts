@@ -170,7 +170,6 @@ function solveLine(s: Uint8Array): number {
 
 function main(): void {
   const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
-  const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
   const inputName = readdirSync(inputDir).find((name) => name.endsWith(".in"));
   if (!inputName) throw new Error("input directory holds no .in file");
   const data: Buffer = readFileSync(join(inputDir, inputName));
@@ -186,8 +185,8 @@ function main(): void {
     // Outside the stated contract, but answering beats dropping a line.
     answers.push(String(solveLine(data.subarray(start))));
   }
-  mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, inputName.slice(0, -3) + ".out"), answers.join("\n") + "\n");
+  mkdirSync(process.env.MAKEFUN_OUTPUT_DIR ?? "/output", { recursive: true });
+  writeFileSync(join(process.env.MAKEFUN_OUTPUT_DIR ?? "/output", inputName.slice(0, -3) + ".out"), answers.join("\n") + "\n");
 }
 
 main();
